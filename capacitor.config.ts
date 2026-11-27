@@ -3,20 +3,22 @@
 
 import type { CapacitorConfig } from "@capacitor/cli";
 
-const productionUrl = "https://hrms-three-delta.vercel.app";
+// Temporary Vercel Preview Deployment for testing the feature branch.
+// Switch back to the production URL after the preview changes are merged into main.
+const appUrl = "https://hrms-mm6neko6p-atharve-agrawals-projects.vercel.app";
+const appHostname = "hrms-mm6neko6p-atharve-agrawals-projects.vercel.app";
 
 const config: CapacitorConfig = {
   appId: "com.peopleflow.hrms",
   appName: "HRMS",
   webDir: "www",
   server: {
-    // Stage 1 intentionally loads the deployed Next.js application instead of
-    // exporting it. This preserves server rewrites and the backend cookie flow.
-    url: productionUrl,
-    hostname: "hrms-three-delta.vercel.app",
+    // Load the feature-branch Preview Deployment while validating the Android app.
+    url: appUrl,
+    hostname: appHostname,
     androidScheme: "https",
     cleartext: false,
-    allowNavigation: ["hrms-three-delta.vercel.app"],
+    allowNavigation: [appHostname],
   },
   plugins: {
     App: {
