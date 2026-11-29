@@ -9,9 +9,16 @@ import { StatusBar, Style } from "@capacitor/status-bar";
 function isExternalHttpUrl(href: string) {
   try {
     const url = new URL(href, window.location.href);
+    const hostname = url.hostname.toLowerCase();
+    const isVercelNavigation =
+      hostname === "vercel.com" ||
+      hostname.endsWith(".vercel.com") ||
+      hostname.endsWith(".vercel.app");
+
     return (
       (url.protocol === "http:" || url.protocol === "https:") &&
-      url.origin !== window.location.origin
+      url.origin !== window.location.origin &&
+      !isVercelNavigation
     );
   } catch {
     return false;
