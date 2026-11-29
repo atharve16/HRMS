@@ -18,7 +18,9 @@ const config: CapacitorConfig = {
     hostname: appHostname,
     androidScheme: "https",
     cleartext: false,
-    allowNavigation: [appHostname],
+    // Vercel may redirect protected preview deployments through its auth domains.
+    // Keep those redirects inside the WebView instead of launching Chrome.
+    allowNavigation: [appHostname, "*.vercel.app", "vercel.com", "*.vercel.com"],
   },
   plugins: {
     App: {
