@@ -3,17 +3,17 @@
 
 import type { CapacitorConfig } from "@capacitor/cli";
 
-// Temporary Vercel Preview Deployment for testing the feature branch.
-// Switch back to the production URL after the preview changes are merged into main.
-const appUrl = "https://hrms-mm6neko6p-atharve-agrawals-projects.vercel.app";
-const appHostname = "hrms-mm6neko6p-atharve-agrawals-projects.vercel.app";
+// Use a protected preview URL supplied as a GitHub Actions secret for test APKs.
+// Fall back to the public production deployment when building locally.
+const appUrl = process.env.HRMS_ANDROID_SERVER_URL || "https://hrms-three-delta.vercel.app";
+const appHostname = new URL(appUrl).hostname;
 
 const config: CapacitorConfig = {
   appId: "com.peopleflow.hrms",
   appName: "HRMS",
   webDir: "www",
   server: {
-    // Load the feature-branch Preview Deployment while validating the Android app.
+    // Load the protected feature-branch preview when the CI secret is configured.
     url: appUrl,
     hostname: appHostname,
     androidScheme: "https",
