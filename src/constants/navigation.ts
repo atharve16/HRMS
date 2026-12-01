@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   MapPin,
   PartyPopper,
+  FileDown,
   Settings,
   Timer,
   UserRound,
@@ -55,6 +56,7 @@ export const adminNavigation: NavigationSection[] = [
   {
     label: "Time & pay",
     items: [
+      { label: "Reports", href: "/admin/reports", icon: FileDown },
       { label: "Leaves", href: "/admin/leaves", icon: CalendarDays },
       { label: "Holidays", href: "/admin/holidays", icon: PartyPopper },
       { label: "Payroll", href: "/admin/payroll", icon: WalletCards },

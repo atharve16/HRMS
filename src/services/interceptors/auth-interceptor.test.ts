@@ -111,6 +111,46 @@ describe("authentication interceptor", () => {
     expect(attempts).toBe(2);
   });
 
+  it("retries the Excel download with a refreshed ADMIN token and credentials", async () => {
+    authDependencies.getAccessToken.mockReturnValue("expired-admin-access");
+    authDependencies.refreshSession.mockImplementation(async () => {
+      authDependencies.getAccessToken.mockReturnValue("fresh-admin-access");
+      return { accessToken: "fresh-admin-access" };
+    });
+    const requests: Array<{ authorization: unknown; withCredentials: boolean | undefined }> = [];
+    const workbook = new Blob(["xlsx"]);
+    const client = axios.create({
+      withCredentials: true,
+      adapter: (config) => {
+        requests.push({
+          authorization: config.headers.get("Authorization"),
+          withCredentials: config.withCredentials,
+        });
+        if (requests.length === 1) return rejection(401, config);
+        return Promise.resolve({
+          config,
+          data: workbook,
+          headers: new AxiosHeaders(),
+          status: 200,
+          statusText: "OK",
+        });
+      },
+    });
+    attachAuthInterceptors(client);
+
+    const response = await client.get("/admin/reports/attendance/excel", {
+      params: { month: 11, year: 2026 },
+      responseType: "blob",
+    });
+
+    expect(response.data).toBe(workbook);
+    expect(requests).toEqual([
+      { authorization: "Bearer expired-admin-access", withCredentials: true },
+      { authorization: "Bearer fresh-admin-access", withCredentials: true },
+    ]);
+    expect(authDependencies.refreshSession).toHaveBeenCalledTimes(1);
+  });
+
   it("retries directly without calling refreshSession if the token was already refreshed", async () => {
     // When the request starts, sessionStore has the old token
     // But by the time the 401 arrives, sessionStore already has the new token from a concurrent refresh

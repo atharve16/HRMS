@@ -114,10 +114,12 @@ describe("ApplyLeaveDialog & leave application form", () => {
 
   it("Entered values remain intact after re-render", () => {
     // Simulating user state retention across multiple renders
+    const startDate = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+    const endDate = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
     const userState = {
       leaveType: "SL" as const,
-      startDate: "2026-11-20",
-      endDate: "2026-11-22",
+      startDate,
+      endDate,
       reason: "Medical leave for flu recovery",
     };
 
@@ -128,8 +130,8 @@ describe("ApplyLeaveDialog & leave application form", () => {
     // Re-render simulation without reset
     const reRenderedState = { ...userState };
     expect(reRenderedState.leaveType).toBe("SL");
-    expect(reRenderedState.startDate).toBe("2026-11-20");
-    expect(reRenderedState.endDate).toBe("2026-11-22");
+    expect(reRenderedState.startDate).toBe(startDate);
+    expect(reRenderedState.endDate).toBe(endDate);
     expect(reRenderedState.reason).toBe("Medical leave for flu recovery");
   });
 
